@@ -1,3 +1,4 @@
+const { where } = require('sequelize');
 const playerModel = require('../models/football_player');
 const Football_Team = require('../models/football_team');
 
@@ -69,5 +70,25 @@ exports.getOnePlayer = async (req, res) => {
             message: error.message
         })
         
+    }
+};
+exports.deletePlayer = async (req, res) => {
+    try {
+        const {id} = req.params;
+        if(!id) {
+            return res.status(400).json({
+                message: 'student does not exist'
+            });
+        };
+        const deleted = await playerModel.destroy({
+            where: {id}
+        }); 
+        res.status(200).json({
+            message: 'Player deleted successfully'
+        })
+    } catch (error) {
+        res.status(500).json({
+            error: error.message
+        })
     }
 }

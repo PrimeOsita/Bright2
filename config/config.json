@@ -1,17 +1,11 @@
 
-require('dotenv').config()
 
-const Name = process.env.NAME;
-const userName = process.env.USERNAME;
-const password = process.env.PASSWORD;
-const host = process.env.HOST;
-
-module.exports = {
+{
   "development": {
-    "username": Name,
-    "password": password,
-    "database": userName,
-    "host": host,
+    "username": "root",
+    "password": "bright1234star",
+    "database": "football_management",
+    "host": "127.0.0.1",
     "dialect": "mysql"
   },
   "test": {

@@ -1,4 +1,6 @@
-const teamModel = require('../models/football_team')
+const { Where } = require('sequelize/lib/utils');
+const teamModel = require('../models/football_team');
+const { where } = require('sequelize');
 exports.createTeam = async (req, res) => {
     try {
         // Exract the required field from the request.body 
@@ -59,3 +61,52 @@ exports.getOneTeam = async (req, res) => {
         
     }
 };
+exports.updateTeam = async (req, res) => {
+    try {
+        const {id} = req.params;
+
+    if (!id) {
+        return res.status(400).json({
+            error: 'player does not exist'
+        });
+    }
+   const updated = await teamModel.update({
+    teamName: req.params.teamName,
+    coachName: req.body.coachName
+   });
+   if (updated > 0) {
+    return res.status(200).json({
+        message: 'Team updated Successfully'
+    })
+   };
+
+} catch (error) {
+    res.status(500).json({
+        message:error.message
+    })
+        
+    }
+};
+
+exports.deleteTeam = async (req, res) => {
+    try {
+        const {id} = req.params;
+        if(!id) {
+            return res.status(400).json({
+                message: 'Player does not exist'
+            });
+        }
+        const Team = await teamModel.destroy({
+            where: {id}
+        });
+        res.status(200).json({
+            message: 'team deleted successfully'
+        })
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        })
+        
+    }
+    
+}
